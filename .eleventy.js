@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { IdAttributePlugin } from '@11ty/eleventy';
 import markdownIt from 'markdown-it';
 import mdAttrs from 'markdown-it-attrs';
@@ -10,6 +10,24 @@ export default function(eleventyConfig) {
 		html: true,
 		linkify: true,
 	};
+
+	// Wiki links match note files case-insensitively, so [[Snowy]] finds
+	// snowy.md. Note URLs keep the file's own casing and hosts like GitHub
+	// Pages treat paths as case-sensitive, so the link has to be rewritten to
+	// the real file stem. The lookup is rebuilt before every build so notes
+	// added while the dev server runs are picked up.
+	let noteStems = new Map();
+	const loadNoteStems = () => {
+		noteStems = new Map(
+			readdirSync('./src/notes')
+				.filter(file => /\.(md|markdown)$/i.test(file))
+				.map(file => file.replace(/\.(md|markdown)$/i, ''))
+				.map(stem => [stem.normalize().toLowerCase(), stem]),
+		);
+	};
+	loadNoteStems();
+	eleventyConfig.on('eleventy.before', loadNoteStems);
+	const resolveNote = name => noteStems.get(name.normalize().toLowerCase()) || name;
 
 	const md = markdownIt(markdownItOptions)
 		.use(mdFootnote)
@@ -30,7 +48,7 @@ export default function(eleventyConfig) {
 					const fragment = section ? `#${slugify(section)}` : '';
 
 					match.text = (label || [note, section].filter(Boolean).join(' › ')).trim();
-					match.url = note ? `/notes/${note}/${fragment}` : fragment;
+					match.url = note ? `/notes/${resolveNote(note)}/${fragment}` : fragment;
 				},
 			});
 		});
