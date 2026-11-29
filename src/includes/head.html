@@ -3,6 +3,15 @@
 	{% assign metatitle = title %}
 {% endif %}
 
+{% assign metadesc = site.desc %}
+{% if desc %}
+	{% assign metadesc = desc %}
+{% endif %}
+{% assign metatype = "website" %}
+{% if type == "note" %}
+	{% assign metatype = "article" %}
+{% endif %}
+
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta http-equiv="X-UA-Compatible" content="ie=edge" />
