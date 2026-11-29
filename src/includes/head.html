@@ -1,10 +1,6 @@
 {% assign metatitle = site.title %}
 {% if title %}
-	{% if type == "note" %}
-		{% assign metatitle = title %}
-	{% else %}
-		{% assign metatitle = metatitle | prepend: " ❧ " | prepend: title %}
-	{% endif %}
+	{% assign metatitle = title %}
 {% endif %}
 
 <meta charset="UTF-8" />
