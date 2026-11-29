@@ -29,5 +29,3 @@ Snowy is one of my two small parrots; the other is [[Banana]]. Snowy taught me t
  	- Various demonic mumblings
 - **Likes:** Being sung to, hanging out on David's shoulder, millet, cooked egg, running water
 - **Dislikes:** Being touched, Banana being mean
-
-Feeding notes live under [[taking care of small parrots#Diet]].
