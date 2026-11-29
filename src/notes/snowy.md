@@ -15,7 +15,7 @@ Snowy is one of my two small parrots; the other is [[Banana]]. Snowy taught me t
 - **Known tricks:**
  	- Step-up
   - [[Flight training small birds|Fly/recall]]
- 	- Spin
+  - Spin
   - Tunnel
   - Upside down
   - Fetch (paperclip)
