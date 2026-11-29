@@ -1,17 +1,10 @@
 {% assign metatitle = site.title %}
-{% if type == "note" %}
-	{% assign metatitle = site.author | append: "'s Notes" %}
-{% endif %}
 {% if title %}
-	{% assign metatitle = metatitle | prepend: " • " | prepend: title %}
-{% endif %}
-{% assign metadesc = site.desc %}
-{% if desc %}
-	{% assign metadesc = desc %}
-{% endif %}
-{% assign metatype = "website" %}
-{% if type == "note" %}
-	{% assign metatype = "article" %}
+	{% if type == "note" %}
+		{% assign metatitle = title %}
+	{% else %}
+		{% assign metatitle = metatitle | prepend: " ❧ " | prepend: title %}
+	{% endif %}
 {% endif %}
 
 <meta charset="UTF-8" />
